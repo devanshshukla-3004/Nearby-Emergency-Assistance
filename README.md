@@ -132,18 +132,6 @@ The complete application is intended to run on Vercel because the nearby-service
 - A free Geoapify account and API key
 - A Vercel account connected to the repository
 
-### Deploy your own copy
-
-1. Fork or clone this repository.
-2. Create a Geoapify project at https://myprojects.geoapify.com/ and generate an API key.
-3. Import the repository into Vercel.
-4. Open **Project Settings → Environment Variables**.
-5. Add `GEOAPIFY_API_KEY` and paste your Geoapify key as its value. Enable it for the environments you plan to use, such as Preview and Production.
-6. Deploy the project.
-7. Open the deployed HTTPS URL, allow location access or use the manual location search, and try a nearby-service search.
-
-**Keep your API key private.** Do not paste it into `script.js`, HTML, a public environment variable, screenshots, or Git commits. If a key is accidentally exposed, rotate it in the Geoapify dashboard.
-
 ## Repository
 
 The source code is maintained in this GitHub repository:
@@ -175,41 +163,6 @@ Nearby uses the following external services:
 - **Nominatim** and **Photon** for manual location lookup.
 - **OpenStreetMap** for map display and directions.
 
-These services have their own terms, attribution requirements, rate limits and availability conditions. Please check the providers' current documentation before deploying your own copy or making significant changes.
-
-## Ideas and concepts to explain in the viva
-
-You do not need to memorise the README. Make sure you can explain the parts you worked on and why they are used.
-
-| Topic | What you should be able to explain |
-|---|---|
-| Geolocation | How `navigator.geolocation.getCurrentPosition()` obtains coordinates after permission |
-| Fetch and APIs | How the frontend sends an HTTP request and receives a response |
-| JSON | How API data is parsed and used by JavaScript |
-| DOM manipulation | How JavaScript updates result cards, messages and interface elements |
-| Arrays and objects | How place results are represented and processed |
-| `filter()`, `map()` and `sort()` | How results can be filtered, transformed and ordered |
-| Distance calculation | How coordinates are used to calculate distance between two locations |
-| LocalStorage | How the browser saves and retrieves small pieces of user data |
-| Validation and errors | How invalid input, failed requests and timeouts are handled |
-| Responsive design | How CSS media queries, Flexbox and Grid adapt the interface |
-| Serverless API | Why the nearby search is routed through `/api/nearby` |
-| Environment variables | Why the Geoapify API key is kept on the server |
-| Data limitations | Why third-party place listings should be verified |
-
-## Project evaluation and demonstration
-
-For a clear demonstration, you can follow this order:
-
-1. Open the live application.
-2. Allow location access or search for a location manually.
-3. Search for a hospital, pharmacy or another available service category.
-4. Show the result list, distance sorting and category/text filtering.
-5. Open a place on the map or use its directions link.
-6. Demonstrate saving a place and managing a trusted contact.
-7. Show the location-sharing message preparation and explain that the user sends it manually.
-8. Briefly explain the architecture and the role of the server-side API route.
-
 ## Limitations and possible future improvements
 
 The current version focuses on finding and using nearby place information. Some improvements that could be explored later include:
@@ -224,4 +177,3 @@ These are possible future improvements, not features that the current version cl
 
 ---
 
-*Built as a CSE326 Internet Programming project. The goal is straightforward: make nearby emergency-service information easier to find, while being honest about the limits of third-party data and what the application can actually do.*
